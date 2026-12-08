@@ -151,7 +151,17 @@ pub fn run(shared: Arc<Shared>) -> ! {
     let mut disks = Disks::new_with_refreshed_list().ok();
     let mut acc = Aggregator::default();
     let mut last_sample: Option<Instant> = None;
-    let mut last_slot = String::new();
+    let initial = shared.config();
+    // Mulai dari slot berjalan supaya agent yang baru dinyalakan tidak
+    // mengirim laporan setengah jendela; pengiriman pertama di slot berikutnya.
+    let mut last_slot = schedule::current_slot(
+        Local::now(),
+        initial.interval_minutes,
+        initial.window_start_hour,
+        initial.window_end_hour,
+    )
+    .map(|slot| slot.key)
+    .unwrap_or_default();
     let mut sample_no = 0u32;
 
     loop {
