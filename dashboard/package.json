@@ -1,0 +1,14 @@
+{
+  "name": "workawatcher-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dashboard penerima laporan agent WawaWatcher",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/api.test.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

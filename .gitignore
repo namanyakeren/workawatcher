@@ -1,0 +1,11 @@
+target/
+data/
+*.exe
+*.db
+*.db-wal
+*.db-shm
+agent/agent-id.txt
+agent/config.json
+agent/agent.log
+node_modules/
+.DS_Store

@@ -1,0 +1,15 @@
+services:
+  dashboard:
+    build: ./dashboard
+    container_name: workawatcher-dashboard
+    ports:
+      - "${PORT:-8787}:8787"
+    environment:
+      PORT: 8787
+      DB_PATH: /data/watcher.db
+    volumes:
+      - watcher-data:/data
+    restart: unless-stopped
+
+volumes:
+  watcher-data:
