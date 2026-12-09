@@ -1,4 +1,4 @@
-# Workawatcher 0.1.0
+# Workawatcher — dashboard 0.1.1, agent 0.1.0
 
 Agent pemantau anomali untuk mesin POS Windows + dashboard penerima laporan.
 Agent mengumpulkan metrik resource, proses, disk, antrian printer, dan event log,

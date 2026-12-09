@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import type { DatabaseSync } from "node:sqlite";
 import { ONLINE_SECONDS, RETAIN_SECONDS } from "./db.ts";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 const MAX_BODY = 1024 * 1024;
 const indexHtml = readFileSync(
   fileURLToPath(new URL("../public/index.html", import.meta.url)),
